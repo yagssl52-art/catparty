@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Colorful Cat Party</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Comic Sans MS, cursive;
+        animation: rainbowBG 10s infinite linear;
+    }
+
+    @keyframes rainbowBG {
+        0% { background: #ff4d4d; }
+        20% { background: #ffcc00; }
+        40% { background: #33cc33; }
+        60% { background: #3399ff; }
+        80% { background: #cc33ff; }
+        100% { background: #ff4d4d; }
+    }
+
+    h1 {
+        position: fixed;
+        top: 10px;
+        width: 100%;
+        text-align: center;
+        color: white;
+        text-shadow: 2px 2px 10px black;
+        font-size: 3em;
+        z-index: 1000;
+    }
+
+    button {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        background: hotpink;
+        color: white;
+        box-shadow: 0 0 20px white;
+        z-index: 1000;
+    }
+
+    .cat {
+        position: absolute;
+        font-size: 60px;
+        cursor: pointer;
+        transition: transform 0.3s;
+        user-select: none;
+    }
+
+    .jump {
+        animation: jump 0.6s ease;
+    }
+
+    @keyframes jump {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-100px) rotate(180deg); }
+        100% { transform: translateY(0) rotate(360deg); }
+    }
+
+    .sparkle {
+        position: absolute;
+        color: white;
+        font-size: 20px;
+        pointer-events: none;
+        animation: sparkleAnim 1s forwards;
+    }
+
+    @keyframes sparkleAnim {
+        0% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; transform: scale(3); }
+    }
+</style>
+</head>
+<body>
+
+<h1>🌈 CAT PARTY 🌈</h1>
+<button onclick="spawnCat()">➕ Spawn More Cats</button>
+
+<script>
+function randomPosition(max) {
+    return Math.floor(Math.random() * max);
+}
+
+function spawnCat() {
+    const cat = document.createElement("div");
+    cat.classList.add("cat");
+    cat.innerHTML = "🐱";
+
+    cat.style.left = randomPosition(window.innerWidth - 60) + "px";
+    cat.style.top = randomPosition(window.innerHeight - 60) + "px";
+
+    cat.onclick = function(e) {
+        cat.classList.add("jump");
+        createSparkle(e.clientX, e.clientY);
+
+        setTimeout(() => {
+            cat.classList.remove("jump");
+        }, 600);
+
+        const meow = new Audio("https://www.soundjay.com/animal/cat-meow-2.mp3");
+        meow.play();
+    };
+
+    document.body.appendChild(cat);
+}
+
+// Sparkle effect
+function createSparkle(x, y) {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = x + "px";
+    sparkle.style.top = y + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 1000);
+}
+
+// Spawn initial cats
+for (let i = 0; i < 10; i++) {
+    spawnCat();
+}
+</script>
+
+</body>
+</html>
